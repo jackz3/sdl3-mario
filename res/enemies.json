@@ -1,0 +1,270 @@
+{
+  "image": "enemies.png",
+  "frames": {
+    "enemies_brown 0": {
+      "x": 0,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 1": {
+      "x": 18,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 2": {
+      "x": 36,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 3": {
+      "x": 54,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 4": {
+      "x": 72,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 5": {
+      "x": 90,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 6": {
+      "x": 108,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 7": {
+      "x": 126,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 8": {
+      "x": 144,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 9": {
+      "x": 162,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 10": {
+      "x": 180,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 11": {
+      "x": 198,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 12": {
+      "x": 216,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 13": {
+      "x": 234,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 14": {
+      "x": 252,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 15": {
+      "x": 270,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 16": {
+      "x": 288,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 17": {
+      "x": 306,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 18": {
+      "x": 324,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 19": {
+      "x": 342,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 20": {
+      "x": 360,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 21": {
+      "x": 378,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 22": {
+      "x": 396,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 23": {
+      "x": 414,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 24": {
+      "x": 432,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 25": {
+      "x": 450,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 26": {
+      "x": 468,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 27": {
+      "x": 486,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 28": {
+      "x": 504,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 29": {
+      "x": 522,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    },
+    "enemies_brown 30": {
+      "x": 540,
+      "y": 8,
+      "w": 18,
+      "h": 28,
+      "time": 100
+    }
+  },
+  "animations": {
+    "goomba": {
+      "frames": [
+        "enemies_brown 0",
+        "enemies_brown 1"
+      ],
+      "loop": true
+    },
+    "goomba_squash": {
+      "frames": [
+        "enemies_brown 2"
+      ],
+      "loop": false
+    },
+    "koopa": {
+      "frames": [
+        "enemies_brown 3",
+        "enemies_brown 4"
+      ],
+      "loop": true
+    },
+    "koopa_fly": {
+      "frames": [
+        "enemies_brown 5",
+        "enemies_brown 6"
+      ],
+      "loop": true
+    },
+    "koopa_shell": {
+      "frames": [
+        "enemies_brown 7"
+      ],
+      "loop": true
+    },
+    "koopa_limbs": {
+      "frames": [
+        "enemies_brown 8"
+      ],
+      "loop": true
+    },
+    "scissors": {
+      "frames": [
+        "enemies_brown 9",
+        "enemies_brown 10"
+      ],
+      "loop": true
+    }
+  }
+}

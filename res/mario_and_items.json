@@ -1,0 +1,556 @@
+{
+  "image": "mario_and_items.png",
+  "frames": {
+    "mario_big 0": {
+      "x": 0,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 1": {
+      "x": 18,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 2": {
+      "x": 36,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 3": {
+      "x": 54,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 4": {
+      "x": 72,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 5": {
+      "x": 90,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 6": {
+      "x": 108,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 7": {
+      "x": 126,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 8": {
+      "x": 144,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 9": {
+      "x": 162,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 10": {
+      "x": 180,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 11": {
+      "x": 198,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 12": {
+      "x": 216,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 13": {
+      "x": 234,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_big 14": {
+      "x": 252,
+      "y": 2,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 0": {
+      "x": 0,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 1": {
+      "x": 18,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 2": {
+      "x": 36,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 3": {
+      "x": 54,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 4": {
+      "x": 72,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 5": {
+      "x": 90,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 6": {
+      "x": 108,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 7": {
+      "x": 126,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 8": {
+      "x": 144,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 9": {
+      "x": 162,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 10": {
+      "x": 180,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 11": {
+      "x": 198,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 12": {
+      "x": 216,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 13": {
+      "x": 234,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 14": {
+      "x": 252,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 15": {
+      "x": 270,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 16": {
+      "x": 288,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 17": {
+      "x": 306,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 18": {
+      "x": 324,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_super 19": {
+      "x": 342,
+      "y": 38,
+      "w": 18,
+      "h": 34,
+      "time": 100
+    },
+    "mario_small 0": {
+      "x": 0,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 1": {
+      "x": 18,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 2": {
+      "x": 36,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 3": {
+      "x": 54,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 4": {
+      "x": 72,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 5": {
+      "x": 90,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 6": {
+      "x": 108,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 7": {
+      "x": 126,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 8": {
+      "x": 144,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 9": {
+      "x": 162,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 10": {
+      "x": 180,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 11": {
+      "x": 198,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 12": {
+      "x": 216,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "mario_small 13": {
+      "x": 234,
+      "y": 72,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "fireball 0": {
+      "x": 0,
+      "y": 144,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "fireball 1": {
+      "x": 18,
+      "y": 144,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "fireball 2": {
+      "x": 36,
+      "y": 144,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    },
+    "fireball 3": {
+      "x": 54,
+      "y": 144,
+      "w": 18,
+      "h": 18,
+      "time": 100
+    }
+  },
+  "animations": {
+    "big_stand": {
+      "frames": [
+        "mario_big 0"
+      ],
+      "loop": true
+    },
+    "big_turn": {
+      "frames": [
+        "mario_big 1"
+      ],
+      "loop": true
+    },
+    "big_jump": {
+      "frames": [
+        "mario_big 2"
+      ],
+      "loop": true
+    },
+    "big_crouch": {
+      "frames": [
+        "mario_big 3"
+      ],
+      "loop": true
+    },
+    "big_walk": {
+      "frames": [
+        "mario_big 4",
+        "mario_big 5",
+        "mario_big 6"
+      ],
+      "loop": true
+    },
+    "big_climb": {
+      "frames": [
+        "mario_big 7",
+        "mario_big 8"
+      ],
+      "loop": true
+    },
+    "big_swim": {
+      "frames": [
+        "mario_big 9",
+        "mario_big 10",
+        "mario_big 11",
+        "mario_big 12",
+        "mario_big 13",
+        "mario_big 14"
+      ],
+      "loop": true
+    },
+    "super_stand": {
+      "frames": [
+        "mario_super 0"
+      ],
+      "loop": true
+    },
+    "super_turn": {
+      "frames": [
+        "mario_super 1"
+      ],
+      "loop": true
+    },
+    "super_jump": {
+      "frames": [
+        "mario_super 2"
+      ],
+      "loop": true
+    },
+    "super_crouch": {
+      "frames": [
+        "mario_super 3"
+      ],
+      "loop": true
+    },
+    "super_walk": {
+      "frames": [
+        "mario_super 4",
+        "mario_super 5",
+        "mario_super 6"
+      ],
+      "loop": true
+    },
+    "super_climb": {
+      "frames": [
+        "mario_super 7",
+        "mario_super 8"
+      ],
+      "loop": true
+    },
+    "super_swim": {
+      "frames": [
+        "mario_super 9",
+        "mario_super 10",
+        "mario_super 11",
+        "mario_super 12",
+        "mario_super 13",
+        "mario_super 14"
+      ],
+      "loop": true
+    },
+    "super_stand_attack": {
+      "frames": [
+        "mario_super 15"
+      ],
+      "loop": true
+    },
+    "super_jump_attack": {
+      "frames": [
+        "mario_super 16"
+      ],
+      "loop": true
+    },
+    "super_walk_attack": {
+      "frames": [
+        "mario_super 17",
+        "mario_super 18",
+        "mario_super 19"
+      ],
+      "loop": true
+    },
+    "small_stand": {
+      "frames": [
+        "mario_small 0"
+      ],
+      "loop": true
+    },
+    "small_turn": {
+      "frames": [
+        "mario_small 1"
+      ],
+      "loop": true
+    },
+    "small_jump": {
+      "frames": [
+        "mario_small 2"
+      ],
+      "loop": true
+    },
+    "small_dead": {
+      "frames": [
+        "mario_small 3"
+      ],
+      "loop": true
+    },
+    "small_walk": {
+      "frames": [
+        "mario_small 4",
+        "mario_small 5",
+        "mario_small 6"
+      ],
+      "loop": true
+    },
+    "small_climb": {
+      "frames": [
+        "mario_small 7",
+        "mario_small 8"
+      ],
+      "loop": true
+    },
+    "small_swim": {
+      "frames": [
+        "mario_small 9",
+        "mario_small 10",
+        "mario_small 11",
+        "mario_small 12",
+        "mario_small 13"
+      ],
+      "loop": true
+    },
+    "fireball": {
+      "frames": [
+        "fireball 0",
+        "fireball 1",
+        "fireball 2",
+        "fireball 3"
+      ],
+      "loop": true
+    }
+  }
+}

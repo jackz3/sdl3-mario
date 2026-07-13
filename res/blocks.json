@@ -1,0 +1,65 @@
+{
+  "image": "blocks.png",
+  "frames": {
+    "blocks 0": {
+      "x": 96,
+      "y": 16,
+      "w": 16,
+      "h": 16,
+      "time": 500
+    },
+    "blocks 1": {
+      "x": 112,
+      "y": 16,
+      "w": 16,
+      "h": 16,
+      "time": 150
+    },
+    "blocks 2": {
+      "x": 128,
+      "y": 16,
+      "w": 16,
+      "h": 16,
+      "time": 150
+    },
+    "blocks 3": {
+      "x": 144,
+      "y": 16,
+      "w": 16,
+      "h": 16,
+      "time": 100
+    },
+    "blocks 4": {
+      "x": 160,
+      "y": 16,
+      "w": 16,
+      "h": 16,
+      "time": 100
+    },
+    "blocks 5": {
+      "x": 176,
+      "y": 16,
+      "w": 16,
+      "h": 16,
+      "time": 100
+    }
+  },
+  "animations": {
+    "question": {
+      "frames": [
+        "blocks 0",
+        "blocks 1",
+        "blocks 2"
+      ],
+      "loop": true
+    },
+    "coin": {
+      "frames": [
+        "blocks 3",
+        "blocks 4",
+        "blocks 5"
+      ],
+      "loop": true
+    }
+  }
+}
