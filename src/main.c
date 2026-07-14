@@ -44,12 +44,13 @@ SDL_AppResult SDL_AppEvent(void* appState, SDL_Event* event)
 
 SDL_AppResult SDL_AppIterate(void* appState)
 {
-    uint64_t current_time = SDL_GetTicks();
-    delta_time = current_time - last_frame_time;
-    last_frame_time = current_time;
+    uint64_t current_tick = SDL_GetTicks();
+    delta_time = current_tick - last_frame_tick;
+    last_frame_tick = current_tick;
     if (delta_time > 50) {
-        delta_time = 50;
+        delta_time = 50; 
     }
+
     if (paused) {
         return SDL_APP_CONTINUE;
     }
@@ -70,7 +71,7 @@ SDL_AppResult SDL_AppIterate(void* appState)
         }
     }
     sys_update_screen();
-    sys_delay();
     sys_clear_sprite_list();
+    sys_delay();
     return SDL_APP_CONTINUE;
 }

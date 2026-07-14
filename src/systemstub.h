@@ -47,5 +47,4 @@ void sys_stop_module();
 
 void sys_print_string(const char *str);
 void sys_delay();
-
 #endif /* __SYSTEMSTUB_H__ */

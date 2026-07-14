@@ -59,8 +59,10 @@ VARDEF int _screen_tile_map_offs_x, _screen_tile_map_offs_y;
 VARDEF int _screen_cdg_tile_map_start_x, _screen_cdg_tile_map_start_y;
 VARDEF int paused;
 VARDEF int time_scale;
-VARDEF uint64_t last_frame_time;
+VARDEF uint64_t last_frame_tick;
 VARDEF uint64_t delta_time;
+VARDEF uint64_t last_fps_tick;
+VARDEF uint64_t fps;;
 /* input.c */
 VARDEF uint8_t inp_direction_mask;
 VARDEF uint8_t inp_fire_button;

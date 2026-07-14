@@ -1,5 +1,7 @@
 #include <SDL3/SDL.h>
+#ifndef __EMSCRIPTEN__
 #include <SDL3_mixer/SDL_mixer.h>
+#endif
 #include "globals.h"
 #include "systemstub.h"
 #include <stdio.h>
@@ -8,7 +10,7 @@
 #define OSB_TILES   1
 #define OSB_SPRITES 2
 
-#define DEFAULT_SCALER 1
+#define DEFAULT_SCALER 3
 
 #define TILES_SURFACE_W 512
 #define TILES_SURFACE_H 256
@@ -33,22 +35,22 @@ typedef struct {
 
 int sys_exit_flag;
 
-static const int scaler_factor_table[] = { 1, 2, 3, 4 };
-
 static SDL_Window *window;
 static SDL_Renderer *renderer;
 static SDL_Texture *screen_texture;
+#ifndef __EMSCRIPTEN__
 static MIX_Mixer *mixer = NULL;
 static MIX_Track *track = NULL;
 static MIX_Audio *audio = NULL;
+#endif
 int tilemap_origin_x, tilemap_origin_y;
 static int key_mask;
 // static uint8_t *tiles_buffer;
 static int tilemap_w, tilemap_h;
 static int screen_w, screen_h;
-static u_int8_t screen_tilemap_w, screen_tilemap_h;
-static int scaler_num;
-static int fullscreen_flag;
+static uint8_t screen_tilemap_w, screen_tilemap_h;
+// static int scaler_num;
+static bool fullscreen_flag;
 // static int pause_flag;
 static Uint64 last_frame_time_stamp;
 static char window_title[64];
@@ -70,16 +72,12 @@ static void destroy_video_resources() {
 	}
 }
 
-static void setup_screen_surface(int fullscreen, int scaler) {
+static void setup_screen_surface(bool fullscreen, int scaler) {
 	SDL_WindowFlags flags = SDL_WINDOW_RESIZABLE;
 	int factor;
-	if (scaler < 0 || scaler >= ARRAYSIZE(scaler_factor_table)) {
-		print_warning("Ignoring invalid scaler %d", scaler);
-		return;
-	}
 	fullscreen_flag = fullscreen;
-	scaler_num = scaler;
-	factor = scaler_factor_table[scaler_num];
+	// scaler_num = scaler;
+	factor = scaler;
 	if (fullscreen_flag) {
 		flags |= SDL_WINDOW_FULLSCREEN;
 	}
@@ -92,6 +90,7 @@ static void setup_screen_surface(int fullscreen, int scaler) {
 	if (!renderer) {
 		print_error("Unable to create renderer: %s", SDL_GetError());
 	}
+	SDL_SetRenderVSync(renderer, 1);
 	if (!SDL_SetRenderLogicalPresentation(renderer, screen_w, screen_h, SDL_LOGICAL_PRESENTATION_INTEGER_SCALE)) {
 		print_warning("Unable to set logical presentation: %s", SDL_GetError());
 	}
@@ -104,12 +103,10 @@ static void setup_screen_surface(int fullscreen, int scaler) {
 	}
 }
 
-static void change_screen_surface(int fullscreen, int scaler) {
-	if (scaler >= 0 && scaler < ARRAYSIZE(scaler_factor_table)) {
-		setup_screen_surface(fullscreen, scaler);
-	}
+#ifdef __EMSCRIPTEN__
+static void setup_audio_device() {
 }
-
+#else
 static void setup_audio_device() {
 	if (!MIX_Init()) {
         print_error("Couldn't init SDL_mixer library: %s", SDL_GetError());
@@ -121,6 +118,7 @@ static void setup_audio_device() {
         return;
     }
 }
+#endif
 
 void sys_init(int w, int h, const char *title) {
 	int i;
@@ -136,12 +134,8 @@ void sys_init(int w, int h, const char *title) {
 	screen_tilemap_h = h / TILE_H;
 	strncpy(window_title, title, sizeof(window_title) - 1);
 	window_title[sizeof(window_title) - 1] = '\0';
-	fullscreen_flag = 0;
+	fullscreen_flag = false;
 	setup_screen_surface(fullscreen_flag, DEFAULT_SCALER);
-	// tiles_buffer = (uint8_t *)malloc(MAX_TILES * TILE_H * TILE_W);
-	// if (!tiles_buffer) {
-	// 	print_error("Unable to allocate tiles buffer");
-	// }
 	setup_audio_device();
 	last_frame_time_stamp = SDL_GetTicks();
 	paused = 0;
@@ -149,7 +143,9 @@ void sys_init(int w, int h, const char *title) {
 }
 
 void sys_destroy() {
+	#ifndef __EMSCRIPTEN__
 	MIX_Quit();
+	#endif
 	destroy_video_resources();
 	// SDL_Quit();
 }
@@ -286,7 +282,7 @@ void sys_clear_sprite_list() {
 	sprite_list_tail->flags = 0xFFFF;
 }
 
-void sys_add_to_sprite_list(const uint16_t texture_idx,const Animation* anim, int num, int x, int y, int flags, u_int8_t hdir_flags) {
+void sys_add_to_sprite_list(const uint16_t texture_idx,const Animation* anim, int num, int x, int y, int flags, uint8_t hdir_flags) {
 	if (sprite_list_tail < sprite_list + MAX_SPRITES - 1) {
 		sprite_list_tail->texture_idx = texture_idx;
 		sprite_list_tail->anim = anim;
@@ -404,13 +400,8 @@ static void handle_key(SDL_Keycode key, int pressed) {
 				if (ev->key.mod & SDL_KMOD_ALT) {
 					switch (ev->key.key) {
 					case SDLK_RETURN:
-						change_screen_surface(!fullscreen_flag, scaler_num);
-						break;
-					case SDLK_KP_PLUS:
-						change_screen_surface(fullscreen_flag, scaler_num + 1);
-						break;
-					case SDLK_KP_MINUS:
-						change_screen_surface(fullscreen_flag, scaler_num - 1);
+						fullscreen_flag = !fullscreen_flag;
+						SDL_SetWindowFullscreen(window, fullscreen_flag);
 						break;
 					default:
 						break;
@@ -431,13 +422,32 @@ static void handle_key(SDL_Keycode key, int pressed) {
 	// }
 }
 
-void sys_delay() {
-	Uint64 current_time = SDL_GetTicks();
-	Uint64 elapsed = current_time - last_frame_time_stamp;
-	last_frame_time_stamp = current_time;
-	if (elapsed < TARGET_FRAME_TIME) {
-		SDL_Delay(TARGET_FRAME_TIME - elapsed);
+static void sys_set_window_title(const char *title) {
+	if (window) {
+		SDL_SetWindowTitle(window, title);
 	}
+}
+
+static void sys_display_fps(uint64_t fps) {
+	char title[64];
+	snprintf(title, sizeof(title), "%s - FPS: %llu", window_title, fps);
+	sys_set_window_title(title);
+}
+
+void sys_delay() {
+    uint64_t now = SDL_GetTicks();
+    // uint64_t work_time = now - last_frame_tick;
+    // if (work_time < TARGET_FRAME_TIME) {
+    //     SDL_Delay(TARGET_FRAME_TIME - (uint32_t)work_time);
+    // }
+    // uint64_t frame_end = SDL_GetTicks();
+    
+    fps++;
+    if (now > last_fps_tick + 1000) {
+        last_fps_tick = now;
+        sys_display_fps(fps);
+        fps = 0;
+    }
 }
 
 int sys_wait_for_keys(int timeout, int mask) {
@@ -456,6 +466,18 @@ int *sys_get_key_mask() {
 	return &key_mask;
 }
 
+#ifdef __EMSCRIPTEN__
+void sys_play_sfx(const char* filename) {
+	(void)filename;
+}
+
+void sys_play_module(const char* filename) {
+	(void)filename;
+}
+
+void sys_stop_module() {
+}
+#else
 static void sys_load_ogg(const char* filename) {
 	char* path = NULL;
 	SDL_asprintf(&path, "%s../res/audio/%s.ogg", SDL_GetBasePath(), filename);
@@ -497,6 +519,7 @@ void sys_stop_module() {
 		audio = NULL;
 	}
 }
+#endif
 
 void sys_print_string(const char *str) {
 	fputs(str, stdout);

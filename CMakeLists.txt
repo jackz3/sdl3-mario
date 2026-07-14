@@ -29,9 +29,9 @@ target_include_directories(mario PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_definitions(mario PRIVATE MARIO_SDL_VERSION)
 
 if (WEB)
-    set(CMAKE_SYSTEM_NAME Emscripten)
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -s USE_SDL=3 -s USE_WEBGL2=1")
-    set(CMAKE_EXECUTABLE_SUFFIX ".html")
+	target_compile_options(mario PRIVATE -sUSE_SDL=3)
+	target_link_options(mario PRIVATE -sUSE_SDL=3 -sUSE_WEBGL2=1)
+	set_target_properties(mario PROPERTIES SUFFIX ".html")
 else()
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
