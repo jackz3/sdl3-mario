@@ -22,7 +22,7 @@ static void game_translate_object_tables(int16_t dx, int16_t dy) {
 	game_translate_object_table(obj_layer->objects, obj_layer->count, dx, dy);
 	// 	game_translate_object_table(objects_table_ptr1, 410, dx, dy);
 	game_translate_object_table(objects_table_ptr2, 7, dx, dy);
-	game_translate_object_table(objects_table_ptr6, 4, dx, dy);
+	game_translate_object_table(objects_table_ptr6, 2, dx, dy);
 	// game_translate_object_table(objects_table_ptr7, 1, dx, dy);
 }
 
@@ -33,7 +33,9 @@ static void game_adjust_objects_position() {
 
 	/* X coord */
 	if (player_state.pos_x >= 90) {
-		if (decor_state.tile_map_offs_x >= tilemap->width) goto adjust_dx;
+		if (decor_state.tile_map_offs_x >= decor_state.tile_map_end_offs_x) {
+			SDL_Log("game_adjust_objects_position: decor_state.tile_map_offs_x=%d >= decor_state.tile_map_end_offs_x=%d", decor_state.tile_map_offs_x, decor_state.tile_map_end_offs_x);
+			goto adjust_dx; }
 		_cx = decor_state.tile_map_offs_x;// + _screen_cdg_tile_map_h;
 		_ax = GAME_SCROLL_DX;
 		if (_cx >= tilemap->width && GAME_SCROLL_DX > decor_state.scroll_dx) {
@@ -334,7 +336,7 @@ void game_run_cycle() {
 	cycle_counter &= 1;
 	inp_copy_state();
 	game_adjust_objects_position();
-		game_update_mario_anim();
+	game_update_mario_anim();
 	// game_play_sound();
 	game_throw_apple();
 	game_adjust_tilemap();
@@ -450,6 +452,8 @@ static void game_init_level_helper2() {
 		_screen_tile_map_offs_x = _screen_tile_origin_x; // / _screen_cdg_tile_map_h;
 		decor_state.tile_map_offs_y = _screen_tile_origin_y;
 		_screen_tile_map_offs_y = _screen_tile_origin_y;
+		decor_state.tile_map_end_offs_x = tilemap->width - (GAME_SCREEN_W / tilemap->tilewidth);
+		decor_state.tile_map_end_offs_y = 0;
 		// decor_state.tile_block_x = decor_state.tile_map_offs_x;
 		// decor_state.tile_block_y = decor_state.tile_map_offs_y;
 		// game_set_tile_offsets();

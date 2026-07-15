@@ -164,6 +164,8 @@ typedef struct {
 	int16_t delta_y;
 	int16_t tile_map_offs_x;
 	int16_t tile_map_offs_y;
+	int16_t tile_map_end_offs_x;
+	int16_t tile_map_end_offs_y;
 	int16_t scroll_dx;
 	int16_t scroll_dy;
 	int16_t offs_x;

@@ -34,7 +34,7 @@ void snd_stop() {
 
 void snd_play_song(const char* filename) {
 	sys_stop_module();
-	sys_play_module(filename);
+	sys_play_module(filename, -1);
 }
 
 void snd_play_sfx(const char* sfx) {

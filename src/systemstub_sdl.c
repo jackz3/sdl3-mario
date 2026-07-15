@@ -499,14 +499,17 @@ void sys_play_sfx(const char* filename) {
 	MIX_PlayTrack(track, 0);
 }
 
-void sys_play_module(const char* filename) {
+void sys_play_module(const char* filename, int loop) {
 	sys_load_ogg(filename);
 	track = MIX_CreateTrack(mixer);
     if (!track) {
         SDL_Log("Couldn't create a mixer track: %s", SDL_GetError());
     }
     MIX_SetTrackAudio(track, audio);
-	MIX_PlayTrack(track, 0);
+	SDL_PropertiesID options = SDL_CreateProperties();
+	SDL_SetNumberProperty(options, MIX_PROP_PLAY_LOOPS_NUMBER, loop);
+	MIX_PlayTrack(track, options);
+	SDL_DestroyProperties(options);
 }
 
 void sys_stop_module() {

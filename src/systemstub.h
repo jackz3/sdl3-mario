@@ -42,7 +42,7 @@ int sys_wait_for_keys(int timeout, int mask);
 int *sys_get_key_mask();
 
 void sys_play_sfx(const char* filename);
-void sys_play_module(const char* filename);
+void sys_play_module(const char* filename, int loop);
 void sys_stop_module();
 
 void sys_print_string(const char *str);
