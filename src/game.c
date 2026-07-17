@@ -601,6 +601,10 @@ void game_update_mario_anim() {
 		game_update_anim_helper();
 		if (player_state.hdir_flags & 8) {
 			game_set_next_mario_anim_frame();
+			if (player_state.anim_current_index == 0) {
+			// if (player_state.anim_cur_frame_time <= 0) {
+				player_state.hdir_flags &= ~8;
+			}
 		}
 		if (player_state.decor_ref_flag2) {
 			// if (snd_sample_priority_table[0] >= _snd_current_sfx_priority) {
@@ -636,7 +640,7 @@ void game_update_mario_anim() {
 			// Placeholder for action_op3_flag logic
 			// if (player_state.anim_ptr && ...)
 		}
-		game_set_next_mario_anim_frame();
+		// game_set_next_mario_anim_frame();
 	}
 }
 
@@ -724,7 +728,7 @@ void game_execute_logic_op() {
 			// os->move_data_ptr = _si->move_data_ptr;
 			// os->unk3 = _si->unk3;
 			os->life = 1;
-			os->unk26 = 1;
+			os->unk26 = 2; // _si->unk4;
 			// os->transparent_flag = 0;
 		}
 				game_logic_op(os);
@@ -838,7 +842,7 @@ void game_execute_colliding_op() {
 			if (os->displayed == 2) {
 				if (os->unk26 & 2) {
 					Animation *anim = os->anim_ptr;
-					SDL_Log("game_execute_colliding_op() checking collision with object %p pos_x=%d pos_y=%d anim=%p bbox_x1=%d bbox_x2=%d bbox_y1=%d bbox_y2=%d", os, os->pos_x, os->pos_y, anim, anim->bbox_x1, anim->bbox_x2, anim->bbox_y1, anim->bbox_y2);
+					// SDL_Log("game_execute_colliding_op() checking collision with object %p pos_x=%d pos_y=%d anim=%p bbox_x1=%d bbox_x2=%d bbox_y1=%d bbox_y2=%d", os, os->pos_x, os->pos_y, anim, anim->bbox_x1, anim->bbox_x2, anim->bbox_y1, anim->bbox_y2);
 					if (os->pos_y + anim->bbox_y2 >= bounding_box_y1 && os->pos_y + anim->bbox_y1 <= bounding_box_y2) {
 						if (os->pos_x + anim->bbox_x2 >= bounding_box_x1 && os->pos_x + anim->bbox_x1 <= bounding_box_x2) {
 							SDL_Log("game_execute_colliding_op() collision detected with object %p", os);

@@ -61,14 +61,14 @@ static void game_update_mario_anim_helper0() {
 		_bx -= player_state.pos_dy_2;
 		player_state.pos_y = _bx;
 		goto loc_11959;
-	}
+}
 loc_1191B:
 	player_state.hdir_flags &= 0x8D;
 	if (player_state.hdir_flags & 8) {
 		return;
 	}
 	/* falling */
-	game_set_animation("big_jump");
+	// game_set_animation("big_jump");
 	if (player_state.unk1 != 2) {
 		player_state.unk1 = 2;
 		player_state.move_offsets_data_ptr = &mario_move_offsets_table__v1[50];
