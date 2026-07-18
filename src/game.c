@@ -100,7 +100,6 @@ void game_prepare_level(int level) {
 	sys_set_tilemap_data(tilemap->width, tilemap->height);
 	game_init_level();
 	game_init_mario();
-	SDL_Log("Playing background music: %s", audio_config->bgm);
 	snd_play_song(audio_config->bgm);
 	inp_start_level(current_level);
 }
@@ -566,6 +565,9 @@ void game_set_next_mario_anim_frame() {
 }
 
 void game_set_decor_tile_flag0(uint8_t b, int offset) {
+	// if (!middle_layer || offset < 0 || offset >= (tilemap->width * tilemap->height)) {
+    //     return; // 索引越界，直接返回
+    // }
 	uint8_t m;
 	int tile_id = middle_layer->data[offset];
 	if (tile_id == 0) {
@@ -723,6 +725,7 @@ void game_execute_logic_op() {
 			os->displayed = 2;
 			os->pos_x = os->map_pos_x - decor_state.tile_map_offs_x * TILE_W + decor_state.scroll_dx;
 			os->pos_y = os->map_pos_y;
+			os->anim_cur_frame_time = os->anim_ptr->frames_table[0]->time;
 			// os->distance_pos_x = _si->distance_dx;
 			// os->distance_pos_y = _si->distance_dy;
 			// os->move_data_ptr = _si->move_data_ptr;
@@ -735,14 +738,17 @@ void game_execute_logic_op() {
 				if (os->displayed == 0) {
 					os->displayed = (os->visible != 0) ? 1 : 0;
 				} else {
+					// if (ad->unk3 != 0 && --os->unk3 <= 0) {
+					// 	os->unk3 = 1;
 						if ((os->unk26 & 0x20) || (os->pos_x <= GAME_SCREEN_W && os->pos_x >= 0)) {
-							game_execute_logic_op_helper2(os);
+							//碎屑 game_execute_logic_op_helper2(os);
 						}
 						if (os->pos_x >= -24 && os->pos_x <= GAME_SCREEN_W + 24) {
 							game_draw_object(os);
 						} else {
 							// os->displayed = 1;
 						}
+					// }
 				}
 	}
 }
@@ -763,7 +769,6 @@ void game_set_object_to_initial_pos(object_state_t *os) {
 	// SDL_Log("game_set_object_to_initial_pos vx=%d x=%d y=%d", x, os->pos_x, os->pos_y);
 	os->pos_x += x;// - decor_state.delta_x;
 	os->pos_y += y - decor_state.delta_y;
-	// SDL_Log("game_set_object_to_initial_pos x=%d y=%d", os->pos_x, os->pos_y);
 }
 
 anim_data_t *game_logic_op_helper1(object_state_t *os) {

@@ -28,16 +28,23 @@ add_executable(mario ${MARIO_SOURCES})
 target_include_directories(mario PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_definitions(mario PRIVATE MARIO_SDL_VERSION)
 
-if (WEB)
-	target_compile_options(mario PRIVATE -sUSE_SDL=3)
-	target_link_options(mario PRIVATE -sUSE_SDL=3 -sUSE_WEBGL2=1)
-	set_target_properties(mario PROPERTIES SUFFIX ".html")
-else()
-
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     message(STATUS "Setting build type to 'Debug' as none was specified.")
     set(CMAKE_BUILD_TYPE "Debug" CACHE STRING "Choose the type of build." FORCE)
 endif()
+
+if (WEB)
+	target_compile_options(mario PRIVATE -sUSE_SDL=3)
+	target_link_options(mario PRIVATE -sUSE_SDL=3 -sUSE_WEBGL2=1
+		"--preload-file=${CMAKE_CURRENT_SOURCE_DIR}/res@res")
+
+	if(NOT CMAKE_BUILD_TYPE STREQUAL "Release")
+		target_compile_options(mario PRIVATE -g)
+		target_link_options(mario PRIVATE -g -sASSERTIONS=1 -sSTACK_OVERFLOW_CHECK=1)
+	endif()
+
+	set_target_properties(mario PROPERTIES SUFFIX ".html")
+else()
 
 if(EXISTS "/opt/homebrew/opt/sdl3")
 	list(PREPEND CMAKE_PREFIX_PATH "/opt/homebrew/opt/sdl3")

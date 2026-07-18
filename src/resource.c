@@ -173,9 +173,12 @@ static void parse_object_layer(cJSON *layer_json) {
 		obj_layer->objects[i].map_pos_y = y;
 		obj_layer->objects[i].displayed = 0;
 		obj_layer->objects[i].distance_pos_x = 1;
+		obj_layer->objects[i].distance_pos_y = 0;
+		obj_layer->objects[i].unk6 = 0;
 		obj_layer->objects[i].unk26 = 2;
 		obj_layer->objects[i].texture_idx = SPRITE_ENEMIES;
 		obj_layer->objects[i].anim_ptr = game_get_animation(spritesheets[SPRITE_ENEMIES], object_name);
+		obj_layer->objects[i].anim_current_index = 0;
 	}
 }
 

@@ -254,9 +254,11 @@ static void game_logic_op1(object_state_t *os) {
 	_bx = os->pos_y + os->anim_ptr->frames_table[os->anim_current_index]->h + decor_state.offs_y - decor_state.delta_y;
 	_bx = ((_bx  /*+ decor_state.tile_block_y*/) >> 3) * tilemap->width;
 	_bx += _ax;
-
 	_al = middle_layer->data[_bx - tilemap->width];
 	_bl = middle_layer->data[_bx];
+	// int map_size = tilemap->width * tilemap->height;
+	// _al = (_bx - tilemap->width >= 0 && _bx - tilemap->width < map_size) ? middle_layer->data[_bx - tilemap->width] : 0;
+	// _bl = (_bx >= 0 && _bx < map_size) ? middle_layer->data[_bx] : 0;
 	if (game_get_tile_flag(_bl) && (game_get_tile_flag(_al) & 1) == 0) {
 		if (os->unk6 & 0x80) {
 			if (os->anim_data1_ptr == 0) {
@@ -742,5 +744,6 @@ static logic_op_pf logic_op_table__v1[] = {
 void game_logic_op(object_state_t *os) {
 	uint8_t opcode = os->anim_ptr->logic_op_code;
 		assert(opcode < ARRAYSIZE(logic_op_table__v1));
+		// SDL_Log("game_logic_op: opcode=%d pos_x=%d pos_y=%d displayed=%d", opcode, os->pos_x, os->pos_y, os->displayed);
 		(*logic_op_table__v1[opcode])(os);
 }

@@ -471,7 +471,7 @@ void sys_play_sfx(const char* filename) {
 	(void)filename;
 }
 
-void sys_play_module(const char* filename) {
+void sys_play_module(const char* filename, int loop) {
 	(void)filename;
 }
 

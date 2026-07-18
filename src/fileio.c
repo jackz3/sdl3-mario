@@ -43,7 +43,7 @@ static FILE *fio_open_no_case(const char *filename, fio_open_mode_e mode) {
 
 	sprintf(buf, "%s/%s", data_directory, filename);
 	p = buf + strlen(data_directory) + 1;
-	string_upper(p);
+	// string_upper(p);
 	return fopen(buf, modes_table[mode]);
 }
 
