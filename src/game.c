@@ -29,13 +29,14 @@ static void game_translate_object_tables(int16_t dx, int16_t dy) {
 static void game_adjust_objects_position() {
 	int _cx, _bx, _ax = 0;
 
-	if (player_state.dead_flag) goto adjust_dy;
+	if (player_state.dead_flag) return;// goto adjust_dy;
 
 	/* X coord */
 	if (player_state.pos_x >= 90) {
 		if (decor_state.tile_map_offs_x >= decor_state.tile_map_end_offs_x) {
-			SDL_Log("game_adjust_objects_position: decor_state.tile_map_offs_x=%d >= decor_state.tile_map_end_offs_x=%d", decor_state.tile_map_offs_x, decor_state.tile_map_end_offs_x);
-			goto adjust_dx; }
+			decor_state.scroll_dx = 0;
+			goto adjust_dx;
+		}
 		_cx = decor_state.tile_map_offs_x;// + _screen_cdg_tile_map_h;
 		_ax = GAME_SCROLL_DX;
 		if (_cx >= tilemap->width && GAME_SCROLL_DX > decor_state.scroll_dx) {
@@ -52,16 +53,15 @@ static void game_adjust_objects_position() {
 		}
 	}
 adjust_dx:
-	// decor_state.scroll_dx &= 7;
 	_ax = _bx = decor_state.scroll_dx;
 	player_state.pos_dx_2 = -_bx;
 	_ax = 0;
 
-adjust_dy:
+// adjust_dy:
 	// _bx = _ax = decor_state.scroll_dy;
 	// player_state.pos_dy_2 = -_bx;
 
-	decor_state.offs_x = player_state.pos_dx_2;
+	// decor_state.offs_x = player_state.pos_dx_2;
 	// decor_state.tile_block_x = decor_state.tile_map_offs_x;
 	// decor_state.tile_block_y = decor_state.tile_map_offs_y;
 }
@@ -184,8 +184,6 @@ static void game_setup_object_near_player(object_state_t *os, const char* anim_n
 	os->distance_pos_x = (player_state.hdir_flags & 1) ? 1 : -1;
 	os->distance_pos_y = 1;
 	game_os_set_animation(os, anim_name);
-	// os->move_data_ptr = ad->move_data_ptr;
-	// os->anim_data1_ptr = ad;
 	os->displayed = 1;
 	os->life = 7;
 	os->pos_x = player_state.pos_x + player_state.dim_w -8; // + player_state.anim_frame_ptr->pos_x;
